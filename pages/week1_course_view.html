@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGA AI 课程 - Week 1 AI 觉醒周</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.2.0/github-markdown-light.min.css">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg-color: #ffffff;
+            --text-color: #0f172a;
+            --title-color: #0f172a;
+            --accent-color-1: #22c55e; /* Bright Green */
+            --accent-color-2: #3b82f6; /* Blue */
+            --border-color: #1e293b;
+            --hover-bg: #f1f5f9;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .sidebar {
+            background-color: #ffffff;
+            border-right: 2px solid var(--border-color);
+            width: 320px !important;
+            box-shadow: 4px 0 0 rgba(0,0,0,0.05);
+        }
+
+        .sidebar-title {
+            font-size: 1.65rem !important;
+            color: var(--text-color);
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.825rem !important;
+            margin-top: 0.5rem;
+            color: #64748b;
+        }
+
+        .nav-group-title {
+            font-size: 0.825rem !important;
+            margin-top: 1.8rem !important;
+            margin-bottom: 1rem !important;
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        .nav-button {
+            padding-top: 1.125rem !important;
+            padding-bottom: 1.125rem !important;
+            font-size: 0.9375rem !important;
+            color: var(--text-color);
+            border: 2px solid transparent;
+        }
+
+        .nav-button:hover {
+            background-color: var(--hover-bg);
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+        }
+
+        .nav-button-icon {
+            font-size: 1.35rem !important;
+            margin-right: 1.125rem !important;
+        }
+
+        .active-tab {
+            background-color: var(--accent-color-1) !important;
+            background-image: none !important;
+            box-shadow: 4px 4px 0 var(--border-color) !important;
+            border: 2px solid var(--border-color) !important;
+            color: var(--text-color) !important;
+            transform: translate(-2px, -2px);
+        }
+
+        .glass-card {
+            background-color: var(--card-bg-color);
+            border: 2px solid var(--border-color);
+            border-radius: 24px;
+            box-shadow: 8px 8px 0 rgba(15, 23, 42, 0.1);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .markdown-body {
+            box-sizing: border-box;
+            min-width: 200px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px;
+            background-color: transparent !important;
+            color: var(--text-color) !important;
+            line-height: 1.8;
+            font-size: 1.125rem;
+        }
+
+        .markdown-body h1 {
+            font-size: 4.125rem !important;
+            color: var(--title-color) !important;
+            text-align: center;
+            margin-bottom: 4.5rem !important;
+            border-bottom: none !important;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+
+        .markdown-body h2 {
+            font-size: 2.85rem !important;
+            color: var(--text-color) !important;
+            margin-top: 4.5rem !important;
+            margin-bottom: 2.625rem !important;
+            border-bottom: 4px solid var(--accent-color-1) !important;
+            padding-bottom: 0.5rem !important;
+            border-left: none !important;
+            padding-left: 0 !important;
+            background: transparent !important;
+            line-height: 1.2;
+            display: inline-block;
+        }
+
+        .markdown-body h3 {
+            font-size: 2.1rem !important;
+            color: var(--accent-color-2) !important;
+            margin-top: 3.375rem !important;
+            margin-bottom: 1.5rem !important;
+            line-height: 1.3;
+        }
+
+        .markdown-body p {
+            margin-bottom: 1.875rem !important;
+        }
+
+        .markdown-body ul {
+            list-style: none !important;
+            padding-left: 0 !important;
+            margin-bottom: 2.25rem !important;
+        }
+
+        .markdown-body li {
+            padding-left: 3.375rem !important;
+            position: relative !important;
+            margin-bottom: 1.35rem !important;
+            font-size: 1.125rem !important;
+        }
+
+        .markdown-body li::before {
+            content: '•' !important;
+            position: absolute !important;
+            left: 0.75rem !important;
+            color: var(--accent-color-1) !important;
+            font-weight: bold !important;
+            font-size: 2rem !important;
+            top: -0.5rem !important;
+        }
+
+        .markdown-body strong {
+            color: var(--accent-color-2) !important;
+            font-weight: 700 !important;
+            font-size: 1.1em;
+            background: #dbeafe;
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+
+        .markdown-body blockquote {
+            font-size: 1.35rem !important;
+            padding: 2.25rem 3rem !important;
+            margin: 3rem 0 !important;
+            color: var(--text-color) !important;
+            border-left: 8px solid var(--accent-color-1) !important;
+            background-color: #f0fdf4 !important;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            box-shadow: 4px 4px 0 var(--border-color);
+        }
+
+        .markdown-body code {
+            font-size: 0.975rem !important;
+            padding: 0.3rem 0.6rem !important;
+            background-color: #f1f5f9 !important;
+            color: #d946ef !important; /* Pink/Purple for code */
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            font-family: 'Menlo', 'Monaco', monospace;
+        }
+
+        .markdown-body pre {
+            padding: 2.25rem !important;
+            margin: 2.25rem 0 !important;
+            background-color: #1e293b !important;
+            border: 2px solid var(--border-color);
+            border-radius: 18px;
+            color: #f8fafc;
+        }
+
+        .markdown-body pre code {
+            font-size: 0.975rem !important;
+            background-color: transparent !important;
+            padding: 0 !important;
+            color: #f8fafc !important;
+            border: none;
+        }
+
+        .markdown-body table {
+            margin: 3rem 0 !important;
+            font-size: 1.05rem !important;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .markdown-body table th, .markdown-body table td {
+            padding: 1.5rem !important;
+            border-bottom: 1px solid #cbd5e1;
+            border-right: 1px solid #cbd5e1;
+        }
+        
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color-1);
+        }
+    </style>
+
+    <div class="flex flex-col md:flex-row min-h-screen relative">
+        <!-- Sidebar -->
+        <div class="sidebar w-full md:w-72 flex flex-col sticky top-0 h-screen z-50">
+            <div class="p-8 border-b-2 border-slate-900">
+                <div class="flex items-center space-x-3 mb-3">
+                    <div class="w-10 h-10 bg-[#22c55e] border-2 border-slate-900 rounded-lg flex items-center justify-center shadow-[4px_4px_0_#0f172a]">
+                        <span class="text-2xl font-bold text-slate-900">S</span>
+                    </div>
+                    <h1 class="text-2xl font-black tracking-tight text-slate-900">
+                        SGA AI
+                    </h1>
+                </div>
+                <p class="text-xs text-slate-500 font-bold uppercase tracking-widest bg-slate-100 inline-block px-2 py-1 rounded border border-slate-300">Week 1: AI 觉醒</p>
+            </div>
+            
+            <nav class="flex-1 px-4 space-y-2 overflow-y-auto py-6">
+                <a href="index.html" class="block w-full text-left rounded-xl p-4 mb-6 border-2 border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-900 hover:shadow-[4px_4px_0_#0f172a] hover:-translate-y-1 transition-all duration-200 flex items-center group">
+                    <span class="text-xl mr-3 group-hover:-translate-x-1 transition-transform">🔙</span>
+                    <span class="font-bold text-slate-700">返回课程主页</span>
+                </a>
+
+                <div class="nav-group-title px-4">前半周：AI 觉醒</div>
+                <button onclick="switch_tab('day1')" id="btn-day1" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group active-tab mb-2">
+                    <span class="nav-button-icon group-hover:scale-110 transition-transform">📅</span>
+                    <span class="font-bold">Day 1 最终方案</span>
+                </button>
+                <button onclick="switch_tab('day2')" id="btn-day2" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
+                    <span class="nav-button-icon group-hover:scale-110 transition-transform">📝</span>
+                    <span class="font-bold">Day 2 课程作业</span>
+                </button>
+                <button onclick="switch_tab('day3')" id="btn-day3" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
+                    <span class="nav-button-icon group-hover:scale-110 transition-transform">🚀</span>
+                    <span class="font-bold">Day 3 最终方案</span>
+                </button>
+                <button onclick="switch_tab('ppt1')" id="btn-ppt1" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
+                    <span class="nav-button-icon group-hover:scale-110 transition-transform">📊</span>
+                    <span class="font-bold">PPT 前半周规划</span>
+                </button>
+
+                <div class="nav-group-title px-4 mt-8">后半周：对话魔法</div>
+                <button onclick="switch_tab('day4')" id="btn-day4" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
+                    <span class="nav-button-icon group-hover:scale-110 transition-transform">🧠</span>
+                    <span class="font-bold">Day 4 智能体入门</span>
+                </button>
+                <button onclick="switch_tab('day5')" id="btn-day5" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
+                    <span class="nav-button-icon group-hover:scale-110 transition-transform">👁️</span>
+                    <span class="font-bold">Day 5 自主学习</span>
+                </button>
+                <button onclick="switch_tab('day6')" id="btn-day6" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
+                    <span class="nav-button-icon group-hover:scale-110 transition-transform">🛠️</span>
+                    <span class="font-bold">Day 6 Coze 实战</span>
+                </button>
+                <button onclick="switch_tab('ppt2')" id="btn-ppt2" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
+                    <span class="nav-button-icon group-hover:scale-110 transition-transform">📊</span>
+                    <span class="font-bold">PPT 后半周规划</span>
+                </button>
+            </nav>
+            
+            <div class="p-6 mt-auto border-t-2 border-slate-900 bg-slate-50">
+                <div class="flex items-center space-x-2 text-xs text-slate-600">
+                    <span class="w-3 h-3 bg-green-500 rounded-full border border-slate-900 animate-pulse"></span>
+                    <span class="font-bold">2026 SGA (V2.1 PRO)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-6 md:p-12 overflow-y-auto relative bg-[#f8fafc]">
+            <!-- Decorative Floating Elements -->
+            <div class="absolute top-8 right-12 w-16 h-16 bg-[#fed7aa] rounded-full border-2 border-slate-900 flex items-center justify-center shadow-[4px_4px_0_#0f172a] animate-bounce delay-700 z-0 opacity-50 md:opacity-100">
+                <span class="text-2xl">🎯</span>
+            </div>
+            <div class="absolute bottom-12 left-12 w-12 h-12 bg-[#dbeafe] rounded-full border-2 border-slate-900 flex items-center justify-center shadow-[4px_4px_0_#0f172a] animate-bounce delay-1000 z-0 opacity-50 md:opacity-100">
+                <span class="text-xl">📚</span>
+            </div>
+
+            <div id="content-container" class="glass-card max-w-5xl mx-auto animate-fade-in relative z-10 bg-white">
+                <div id="content" class="markdown-body">
+                    <!-- Content will be rendered here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Storage (Markdown Content) -->
+    <script id="md-day1" type="text/markdown">
+# Week 1 前半周：AI觉醒周 - Prompt工程基础
+## "学会和AI对话,掌握AI时代核心技能"
+
+**时间:** Day 1-3（3天）  
+**学习模式:** 直播课 + 个人作业 + 线上答疑群  
+**核心目标:** 掌握Prompt工程,理解AI多模态能力,设定AI愿望
+
+---
+
+## 🎯 学习目标
+
+### 知识目标
+- 理解LLM工作原理（用类比方式）
+- 掌握S.C.R.I.P.T. Prompt框架
+- 了解AI的多模态能力（视觉、听觉等）
+
+### 技能目标
+- 能独立编写高质量Prompt
+- 能使用Gemini Vision进行图像理解
+- 能使用Nano Banana生成创意图片
+
+### 态度目标
+- 建立"AI时代创造者思维"
+- 设定个人AI愿望（后续2周实现）
+
+---
+
+## 📅 3天学习节奏
+
+### Day 1（周一）: 直播课 - Prompt工程入门（90分钟）
+
+**时间:** 晚上20:00-21:30
+
+#### Part 1: AI的"五感"与愿望设定（40分钟）
+
+**开场（5分钟）:**
+```
+欢迎来到SGA AI训练营！
+
+接下来3周,你将：
+Week 1: 学会和AI对话（Prompt + 智能体）
+Week 2: 深度应用AI（工作流 + 编程）
+Week 3: 准备线下营（商业思维 + 技能强化）
+
+今天的目标：
+✅ 理解AI能做什么
+✅ 设定你的AI愿望
+✅ 学会写第一个Prompt
+```
+
+**以AI为师，来自超级智能的灵魂拷问*
+
+**1. 深度自我梳理提示词**
+> **适用场景：** 当你感到迷茫、焦虑，或者面对一个无法决策的个人问题时。
+
+```markdown
+请担任我的‘苏格拉底式引导者’。我不寻求建议，而是寻求对自己思维的彻底剖析。
+我目前正在思考：[输入你的困惑，例如：我是否应该离开现在的舒适区去创业]。
+
+请遵循以下原则进行提问：
+澄清概念： 当我使用模糊的词语（如‘成功’、‘舒适’、‘意义’）时，请追问我这些词对我的具体定义。
+挑战假设： 挖掘我言语背后未经证实的假设，并问我这些假设是否真的成立。
+探索后果： 引导我思考如果我的某个想法是正确的，其逻辑推演到最后会发生什么。
+寻找证据： 问我支撑目前看法的具体事实依据是什么。
+
+规则： 每次只提 1-2个问题，等我回答后再继续，保持对话的节奏，直到我们触及问题的本质。
+```
+
+**2. 能力提升与学习提示词**
+> **适用场景：** 当你觉得自己已经掌握了某项技能，但想要更上一层楼，或者需要检验自己的理解深度时。
+
+```markdown
+我希望通过苏格拉底式对话来提升我在 [输入能力/领域，例如：ESG 战略咨询/产品设计] 方面的深度。
+我目前对这个领域的认知是：[简述你对该能力的理解或目前的瓶颈]。
+
+请通过以下方式挑战我：
+挖掘底层逻辑： 询问我为什么要使用某种方法，而不是其他替代方案。
+反向论证： 站在我的对立面，用反例或极端情况来挑战我的观点。
+跨领域联系： 提问引导我思考这项能力与其他领域的关联。
+
+请像一个严厉但睿智的导师一样，通过提问让我自己意识到知识体系中的‘漏洞’。
+```
+
+**3. 极简版（快速思维热身）**
+> **适用场景：** 对某个具体观点进行快速“体检”。
+
+```markdown
+我有一个观点：[输入你的观点]。请对我进行 3 轮苏格拉底式提问。每轮提问要旨在揭示我的认知偏差，或者强迫我从完全不同的角度审视这个观点。请开始第一轮提问。
+```
+
+**使用建议**
+*   **诚实回答：** 苏格拉底式提问的效果取决于你的坦诚。如果你在回答中继续堆砌术语，AI 也会随之绕圈子。
+*   **允许“我不知道”：** 在这种对话中，“我不知道”是一个非常有价值的进展，它代表你触碰到了认知的边界。
+*   **记录洞察：** 对话结束后，建议花 5 分钟总结一下你在回答过程中新发现的“自我真相”。
+
+
+**AI多模态能力展示（15分钟）:**
+```
+什么是大语言模型（LLM）？
+- 不是搜索引擎,而是"理解+生成"
+- 用"文字接龙游戏"类比
+- 预测下一个词,但理解上下文
+
+AI的"五感":
+👁️ 视觉：看懂图片、识别物体、分析图表
+👂 听觉：语音识别、音乐理解
+✍️ 生成：文字、图片、视频、音乐
+🤔 推理：逻辑分析、数学计算
+🔧 行动：调用工具、执行任务
+
+现场演示：
+1. GPT-4o多模态对话（上传图片+提问）
+2. Gemini Vision图像分析（识别物体+提取文字）
+3. Nano Banana图像生成（文字→图片）
+```
+
+**愿望工作坊（20分钟）:**
+```
+核心问题：你希望AI帮你做什么？
+
+引导思考：
+1. 生活/学习中,什么事最耗时间？
+   - 写作业？背单词？做笔记？整理资料？
+   
+2. 你希望AI扮演什么角色？
+   - 学习助手？创意工具？生活管家？娱乐伙伴？
+   
+3. 如果AI能做任何事,你最想要什么？
+   - 天马行空,先不考虑可行性
+
+愿望分类示例：
+📚 学习类：AI错题讲解、知识卡片生成、论文助手
+🎨 创意类：AI插画师、故事生成器、音乐创作
+🎮 娱乐类：AI剧本杀、虚拟宠物、游戏NPC
+🔧 工具类：日程管理、健康顾问、翻译助手
+
+现场互动：
+- 2-3位同学分享愿望
+- 教练点评：这个愿望Week 1-3能实现吗？
+```
+
+---
+
+#### Part 2: Prompt基础 - 好坏对比（30分钟）
+
+**什么是Prompt?（5分钟）:**
+```
+Prompt = 给AI的指令
+好Prompt = 清晰的需求描述
+
+类比：
+- AI是个聪明但不懂你心思的助手
+- Prompt是你给助手的工作说明书
+- 说明书越清晰,助手完成越好
+```
+
+**案例1: 写作任务（10分钟）:**
+```
+❌ 差Prompt:
+"写一篇关于环保的文章"
+
+问题分析：
+- 字数？文体？对象？
+- 角度？重点？风格？
+- AI只能猜,可能跑偏
+
+✅ 好Prompt:
+"写一篇800字的环保主题演讲稿,面向高中生,
+包括：
+1. 全球变暖现状（数据支撑）
+2. 个人能做的5件小事（具体可行）
+3. 呼吁大家行动（情感共鸣）
+语言要生动有故事性,多用比喻和实例。"
+
+差异分析：
+✅ 明确字数（800字）
+✅ 明确文体（演讲稿）
+✅ 明确对象（高中生）
+✅ 明确结构（3部分）
+✅ 明确风格（生动、故事性）
+
+现场演示：
+- 用两个Prompt分别生成
+- 对比效果差异
+```
+
+**案例2: 问答任务（10分钟）:**
+```
+❌ 差Prompt:
+"什么是光合作用？"
+
+✅ 好Prompt:
+"用小学生能理解的语言,解释光合作用的原理。
+请用比喻的方式,并举一个生活中的例子。
+控制在150字以内。"
+
+差异：
+✅ 明确语言难度（小学生水平）
+✅ 明确表达方式（比喻+例子）
+✅ 明确长度（150字）
+
+现场演示对比
+```
+
+**互动练习（5分钟）:**
+```
+任务：优化这个Prompt
+"帮我做个学习计划"
+
+学生思考2分钟,教练抽2-3人回答
+
+优化示例：
+"帮我制定一个月的英语学习计划,
+我目标是提高口语,现在水平是高中,
+每天能学习1小时。
+计划要包括：
+1. 每周学习重点（语音、词汇、对话）
+2. 具体学习方法和资源推荐
+3. 每周小测验内容
+以表格形式呈现。"
+```
+
+---
+
+#### Part 3: S.C.R.I.P.T.框架详解（20分钟）
+
+**框架介绍（10分钟）:**
+```
+S.C.R.I.P.T. = 6个关键要素
+
+S - Scenario (场景设定)
+为AI设定角色和情境
+
+示例：
+"你是一位资深的物理老师,擅长用生活例子解释复杂概念。"
+
+C - Context (背景信息)
+提供必要的上下文
+
+示例：
+"学生已经学过力的基本概念,但对'作用力与反作用力'
+总是和'平衡力'混淆。"
+
+R - Role (角色定位)
+明确AI的身份
+
+示例：
+"作为老师,你需要用通俗易懂的语言,
+避免过多公式,多用生活案例。"
+
+I - Instruction (具体指令)
+清晰的任务描述
+
+示例：
+"请用以下步骤讲解：
+1. 先用一个生活例子引入（比如游泳、划船）
+2. 解释定律内容
+3. 对比'作用力反作用力'和'平衡力'的区别
+4. 给出3个练习题"
+
+P - Parameters (参数约束)
+格式、长度、风格要求
+
+示例：
+"回答控制在500字以内,用对话式语气,
+包含emoji让内容更生动。"
+
+T - Test (测试优化)
+验证结果,持续改进
+
+示例：
+"如果学生还不理解,请换一个例子再解释一次。"
+```
+
+**完整示例演示（10分钟）:**
+```
+任务：让AI帮你总结一本书
+
+用S.C.R.I.P.T.框架写Prompt：
+
+"【S - Scenario】
+你是一位阅读推广专家,擅长用简洁语言提炼书籍精华。
+
+【C - Context】
+我刚读完《原则》这本书,但内容太多,
+想快速回顾核心观点。
+
+【R - Role】
+作为专家,你需要帮我提炼关键信息,
+用我能记住的方式呈现。
+
+【I - Instruction】
+请为我总结《原则》这本书：
+1. 作者核心观点（3条）
+2. 最重要的5个原则（每个用1句话概括）
+3. 对我的3个行动建议
+
+【P - Parameters】
+总字数控制在500字以内,
+用列表格式,便于记忆。
+
+【T - Test】
+如果某个原则不够清晰,请举一个具体例子说明。"
+
+现场演示：
+- 用这个Prompt生成结果
+- 展示效果
+```
+
+---
+
+**Day 1课后作业（必做）:**
+```
+作业1：填写愿望清单
+- 至少3个AI愿望
+- 每个包括：名称、功能描述、目标用户
+- 提交方式：在线表格 or GitHub
+
+作业2：练习写Prompt
+- 选3个场景（学习/创意/生活）
+- 用S.C.R.I.P.T.框架写Prompt
+- 用ChatGPT/Claude/Gemini测试
+- 记录结果
+
+截止时间：Day 2晚上（明天会用到）
+```
+    </script>
+
+    <script id="md-day2" type="text/markdown">
+# Week 1 前半周：AI觉醒周 - Prompt工程基础
+## "学会和AI对话,掌握AI时代核心技能"
+
+**时间:** Day 1-3（3天）  
+**学习模式:** 直播课 + 个人作业 + 线上答疑群  
+**核心目标:** 掌握Prompt工程,理解AI多模态能力,设定AI愿望
+
+---
+
+## 🎯 学习目标
+
+### 知识目标
+- 理解LLM工作原理（用类比方式）
+- 掌握S.C.R.I.P.T. Prompt框架
+- 了解AI的多模态能力（视觉、听觉等）
+
+### 技能目标
+- 能独立编写高质量Prompt
+- 能使用Gemini Vision进行图像理解
+- 能使用Nano Banana生成创意图片
+
+---
+
+## 📅 3天学习节奏
+
+### Day 2（周二）: 自主练习日（3小时）
+
+**无直播课,学生自主完成作业**
+
+**线上答疑群支持:**
+```
+教练+助教每天巡查2次：
+- 上午10:00
+- 下午16:00
+
+学生可以随时在群里提问
+教练看到后1小时内回复
+
+常见问题FAQ文档：
+提前准备好30个常见问题及答案
+```
+
+---
+
+**自主学习任务（3-4小时）:**
+
+**必做任务1：完善愿望清单（30分钟）**
+```
+回顾Day 1的愿望清单
+根据教练反馈优化
+确保每个愿望：
+- 描述清晰具体
+- 技术上可实现（Week 1-3能做）
+- 有明确的使用场景
+```
+
+**必做任务2：10个场景Prompt练习（90分钟）**
+```
+场景列表（选3个必做,其余可选）:
+
+1. 学习助手
+场景：让AI帮你总结历史知识点
+提示：明确年代、事件、总结形式
+
+2. 创意写作
+场景：让AI帮你写科幻短故事
+提示：设定世界观、主角、冲突、结局要求
+
+3. 生活工具
+场景：让AI帮你规划周末旅游攻略
+提示：目的地、天数、预算、兴趣点
+
+4. 邮件撰写
+场景：给老师写一封请假邮件
+提示：原因、时间、态度
+
+5. 代码调试
+场景：你的Python代码有Bug,让AI帮你找
+提示：贴代码、说明期望功能、描述错误
+
+6. 食谱推荐
+场景：让AI推荐健康减脂晚餐
+提示：食材限制、烹饪时间、营养要求
+
+7. 运动计划
+场景：制定一个月健身计划
+提示：目标、现状、时间、设备
+
+8. 读书笔记
+场景：让AI帮你做读书笔记
+提示：书名、重点章节、笔记格式
+
+9. 辩论准备
+场景：准备一场关于"AI是否会取代人类"的辩论
+提示：立场、论据、反驳预设
+
+10. 自我介绍
+场景：写一段线下营用的自我介绍
+提示：背景、特长、期待、风格
+
+每个场景：
+1. 用S.C.R.I.P.T.框架写Prompt
+2. 至少包含4个要素
+3. 用AI测试
+4. 记录结果（好/不好/如何改进）
+```
+
+**必做任务3：Gemini Vision实战（30分钟）**
+```
+任务：用Gemini Vision分析3张图片
+
+图片类型建议：
+1. 课本/笔记照片
+   问AI："提取这页的重点知识"
+   
+2. 数据图表
+   问AI："分析这个图表想说明什么？"
+   
+3. 生活照片
+   问AI："描述这张图的场景和细节"
+
+记录：
+- 你的Prompt
+- AI的回答
+- 效果评价（准确吗？有用吗？）
+
+提交：
+- 3张图片
+- Prompt记录
+- 结果分析
+```
+
+**推荐任务：再完成2个Prompt练习（30分钟）**
+
+**挑战任务：探索Few-shot Prompt（30分钟）**
+```
+什么是Few-shot?
+= 给AI示例,让它学习模式
+
+示例：
+"我要你帮我写商品文案,风格参考：
+
+示例1（耳机）：
+'沉浸音乐海洋,降噪让世界安静。
+XX耳机,你的私人音乐厅。'
+
+示例2（水杯）：
+'一天八杯水,从这一杯开始。
+XX保温杯,温暖每一口。'
+
+现在请为'智能手表'写一段文案,
+风格保持一致。"
+
+任务：
+自己设计一个Few-shot Prompt
+测试效果
+```
+    </script>
+
+    <script id="md-day3" type="text/markdown">
+# Week 1 前半周：AI觉醒周 - Prompt工程基础
+## "学会和AI对话,掌握AI时代核心技能"
+
+**时间:** Day 1-3（3天）  
+**学习模式:** 直播课 + 个人作业 + 线上答疑群  
+**核心目标:** 掌握Prompt工程,理解AI多模态能力,设定AI愿望
+
+---
+
+### Day 3（周三）: 直播课 - 多模态实战（75分钟）
+
+**时间:** 晚上20:00-21:15（60分钟讲课 + 15分钟Q&A）
+
+#### Part 1: Gemini Vision深度应用（25分钟）
+
+**能力展示（5分钟）:**
+```
+Gemini Vision能做什么？
+✅ 识别物体和场景
+✅ 阅读图片中的文字（OCR）
+✅ 分析图表和数据
+✅ 理解表情和情绪
+✅ 回答基于图片的问题
+✅ 对比多张图片
+```
+
+**实战案例1: 学习辅助（8分钟）:**
+```
+场景：上传课本图片,让AI讲解
+
+演示：
+1. 上传一页数学课本（二次函数）
+2. Prompt：
+   "这是高中数学课本的一页,
+   请：
+   1. 提取这页的核心知识点
+   2. 用简单语言解释二次函数的顶点公式
+   3. 举一个生活中的例子
+   4. 给我一道练习题"
+   
+3. 展示AI回答
+
+技巧总结：
+- 图片要清晰
+- Prompt要具体（不要只问"这是什么"）
+- 可以追问（"再详细解释第2点"）
+```
+
+**实战案例2: 创意应用（7分钟）:**
+```
+场景：上传草图,让AI优化设计
+
+演示：
+1. 上传一个手绘Logo草图
+2. Prompt：
+   "这是我手绘的Logo草图,
+   请：
+   1. 分析这个设计的优缺点
+   2. 给出3个改进建议（颜色、比例、细节）
+   3. 如果要专业设计,应该用什么风格？
+   4. 生成一段给设计师的文字描述"
+   
+3. 展示AI回答
+```
+
+---
+
+#### Part 2: Nano Banana图像生成（30分钟）
+
+**Prompt图像生成技巧（15分钟）:**
+
+**技巧1: 主体描述（3分钟）:**
+```
+❌ 差: "一只猫"
+✅ 好: "一只橘色的波斯猫,蓝色的眼睛,坐在窗台上,
+       阳光透过窗户洒在它身上"
+```
+
+**技巧2: 风格关键词（4分钟）:**
+```
+风格关键词库：
+写实类：photorealistic, detailed, 4K, 8K
+动漫类：anime style, Studio Ghibli, cute, kawaii
+艺术类：oil painting, watercolor, impressionist
+科技类：cyberpunk, futuristic, neon lights
+梦幻类：dreamy, surreal, magical
+```
+
+**技巧3: 构图和光线（3分钟）:**
+```
+构图：close-up, wide angle, bird's eye view, from below
+光线：golden hour, dramatic lighting, soft light, backlight
+```
+
+**技巧4: 质量关键词（2分钟）:**
+```
+必加词：high quality, detailed, masterpiece, professional
+```
+
+---
+
+#### Part 3: Q&A环节（15分钟）
+
+```
+常见问题预设：
+Q1: "我的Prompt为什么总得不到想要的结果？"
+A: 检查S.C.R.I.P.T.要素,特别是I和P
+
+Q2: "Gemini Vision识别不准怎么办？"
+A: 确保图片清晰, 提问更具体, 提供更多上下文
+```
+
+---
+
+**Day 3课后实战（60分钟）:**
+```
+必做：Nano Banana图像生成练习
+任务：
+1. 为AI愿望生成Logo（至少3次生成,选最好的）
+2. 生成"未来科技教室"场景图
+3. 自由创作3张图片
+```
+    </script>
+
+    <script id="md-ppt1" type="text/markdown">
+# 演示文稿 (PPT) 生成规划：线上预科营 Week 1 前半周 (AI 觉醒周)
+
+## 1. 概略提纲 (PPT Structure)
+
+### Day 1: AI 觉醒与 Prompt 基础
+- **Slide 1: 封面**
+  - 标题：Week 1 前半周：AI 觉醒周
+  - 副标题："学会和 AI 对话，掌握 AI 时代核心技能"
+- **Slide 2: 课程概览**
+  - Week 1: 对话 (Prompt + 智能体)
+  - Week 2: 应用 (工作流 + 编程)
+  - Week 3: 准备 (商业思维)
+- **Slide 3: AI 的"五感"**
+  - 👁️ 视觉 (Gemini Vision)
+  - 👂 听觉 (Whisper)
+  - ✍️ 生成 (DALL-E)
+  - 🤔 推理 (GPT-4)
+- **Slide 4: Prompt 工程入门**
+  - ❌ "写篇文章" (模糊)
+  - ✅ "写篇 800 字环保演讲稿..." (清晰)
+- **Slide 5: S.C.R.I.P.T. 框架 (核心)**
+  - Scenario (场景)
+  - Context (背景)
+  - Role (角色)
+  - Instruction (指令)
+  - Parameters (参数)
+  - Test (测试)
+
+### Day 2: 自主练习 (此部分为作业指引)
+- **Slide 6: 作业任务单**
+  - 完善愿望清单 (3 个)
+  - 10 个场景 Prompt 练习 (选 3 个)
+  - Gemini Vision 识图体验
+
+### Day 3: 多模态实战
+- **Slide 7: Gemini Vision 深度应用**
+  - 场景 1: 拍题讲解
+  - 场景 2: 草图变设计
+- **Slide 8: 图像生成魔法**
+  - 描述主体 (橘猫)
+  - 风格 (赛博朋克)
+  - 构图 (特写)
+  - 光线 (霓虹灯)
+- **Slide 9: Week 1 前半周总结**
+  - LLM 原理, S.C.R.I.P.T. 框架, 多模态交互
+
+## 2. 指定受众 (Target Audience)
+- **AI 小白**: 需要大量的类比。
+- **学生群体**: 案例要贴近学习生活。
+
+## 3. 风格和重点 (Style & Focus)
+- **视觉风格**: Vibrant & Futuristic (活力未来感)，Illustrative (插画风)。
+- **内容重点**: S.C.R.I.P.T. 框架是重中之重，反复使用 Bad vs Good Prompt 对比。
+    </script>
+
+    <script id="md-day4" type="text/markdown">
+# Week 1 后半周：对话魔法周 - AI智能体认知
+## "从对话到智能体 (Agent)"
+
+**时间:** Day 4-7（4天）  
+**学习模式:** 直播答疑 + 自主体验 + 直播课 + 总结答疑  
+**核心目标:** 理解智能体原理,体验强模型,学会搭建方法
+
+---
+
+## 🎯 学习目标
+
+### 知识目标
+- 理解智能体三要素：记忆、工具、人格
+- 理解RAG（知识库）工作原理
+- 对比不同AI工具的优劣势
+
+### 技能目标
+- 能用GPTs/Claude Projects体验强模型
+- 能用Coze搭建基础智能体
+- 能上传知识库并调试效果
+
+---
+
+## 📅 4天学习节奏
+
+### Day 4: 直播答疑 + 智能体入门 (60分钟)
+
+#### Part 1: 前半周收尾 (30分钟)
+- **优秀作业展示**: 最佳Prompt案例、最佳AI生成图片
+- **集体答疑**: 针对前半周常见问题的深度解析
+
+#### Part 2: 智能体世界观 (30分钟)
+- **痛点引入**: ChatGPT的"健忘症"
+- **智能体三要素**: 
+  - 🧠 **记忆 (RAG知识库)**: 让AI能查资料后再回答
+  - 🛠️ **工具 (Function Calling)**: 让AI能执行任务（联网、计算等）
+  - 🎭 **人格 (System Prompt)**: 给AI设定角色和风格
+- **Demo对比**: 普通ChatGPT vs 已上传报告的GPTs
+
+---
+
+**Day 4课后任务**:
+- 复习智能体三要素概念
+- 准备好明天要上传给AI的知识库文件（笔记、资料等）
+    </script>
+
+    <script id="md-day5" type="text/markdown">
+# Week 1 后半周：对话魔法周 - AI智能体认知
+## "体验强模型的能力"
+
+### Day 5: 自主学习日 - 体验"真正的AI"
+
+#### 必做任务1：体验GPTs (60分钟)
+- **探索市场**: 浏览不同类别的GPTs（学术、创意、工具）
+- **对比测试**: 同一个问题，分别问普通ChatGPT和专用GPTs，感受专业度的差异
+
+#### 必做任务2：体验Claude Projects (90分钟)
+- **创建项目**: 上传个人笔记、课本PDF、错题本等
+- **实战测试**: 
+  - 基础检索：基于上传文档回答具体问题
+  - 知识整理：基于笔记生成结构化时间线或思维导图
+  - 深度分析：分析笔记中的易混淆点
+
+---
+
+**Day 5提交要求**:
+- 截图展示你使用的GPTs和Claude Project
+- 简短描述"有知识库"和"没知识库"AI的最大区别
+    </script>
+
+    <script id="md-day6" type="text/markdown">
+# Week 1 后半周：对话魔法周 - AI智能体认知
+## "Coze 搭建实战"
+
+### Day 6: 直播课 - Coze搭建实战 (90分钟)
+
+#### Part 1: Coze平台快速导览 (15分钟)
+- **三大模块**: 对话 (Conversation)、知识库 (Knowledge)、工作流 (Workflow)
+- **优势**: 免费、中文友好、能发布到豆包
+
+#### Part 2: RAG知识库原理 (15分钟)
+- **类比理解**: 翻书考试 vs 凭记忆考试
+- **工作流程**: 用户提问 -> 检索内容 -> AI整合 -> 回复
+- **向量数据库**: 文字的"指纹"匹配
+
+#### Part 3: 手把手搭建 (45分钟)
+- **Step 1**: 创建Bot，设定人设 (Persona)
+- **Step 2**: 上传知识库 (Knowledge)
+- **Step 3**: 设置开场白 (Opening)
+- **Step 4**: 调试优化 (Test)
+
+---
+
+**Day 6课后作业**:
+- 在Coze上完成并发布你的第一个智能体
+- 分享Bot链接到学习群
+    </script>
+
+    <script id="md-ppt2" type="text/markdown">
+# 演示文稿 (PPT) 生成规划：线上预科营 Week 1 后半周 (对话魔法周)
+
+## 1. 概略提纲 (PPT Structure)
+
+### Day 4: 智能体世界观
+- **Slide 1: 封面**
+  - 标题：Week 1 后半周：对话魔法周
+  - 副标题："从对话到智能体 (Agent)"
+- **Slide 2: 痛点引入**
+  - 标题：ChatGPT 的"健忘症"
+  - 内容：为什么它记不住我是谁？为什么它不知道我的数据？
+- **Slide 3: 智能体三要素**
+  - 🧠 记忆 (Memory/RAG)：外挂知识库
+  - 🛠️ 工具 (Tools)：联网、计算、绘图
+  - 🎭 人格 (Persona)：角色设定
+- **Slide 4: RAG 原理 (简化版)**
+  - 标题：给 AI 考试，允许它翻书
+
+### Day 6: Coze 搭建实战
+- **Slide 5: 为什么学 Coze?**
+  - 免费、中文友好、积木式搭建
+- **Slide 6: 搭建四步走**
+  - Persona (设定人设) -> Knowledge (上传知识) -> Opening (开场白) -> Test (调试)
+- **Slide 7: 避坑指南**
+  - 文档太乱 -> AI 读不懂；人设冲突 -> AI 会精分
+
+## 2. 风格和重点 (Style & Focus)
+- **视觉风格**: Structured (结构化)，Clean Interface (界面清晰)。
+- **内容重点**: 强调 Coze 是学习工具，能力不如 GPT-4o，但能让你学会原理。
+    </script>
+
+    <script>
+        /**
+         * 切换选项卡并渲染内容
+         * @param {string} tabId - 选项卡ID
+         */
+        function switch_tab(tabId) {
+            // 更新按钮状态
+            const buttons = ['day1', 'day2', 'day3', 'ppt1', 'day4', 'day5', 'day6', 'ppt2'];
+            buttons.forEach(id => {
+                const btn = document.getElementById('btn-' + id);
+                if (btn) {
+                    if (id === tabId) {
+                        btn.classList.add('active-tab');
+                    } else {
+                        btn.classList.remove('active-tab');
+                    }
+                }
+            });
+
+            // 渲染 Markdown 内容
+            const markdown = document.getElementById('md-' + tabId).textContent;
+            const contentDiv = document.getElementById('content');
+            const container = document.getElementById('content-container');
+            
+            // 添加淡出效果
+            container.style.opacity = '0';
+            container.classList.remove('animate-fade-in');
+            
+            setTimeout(() => {
+                contentDiv.innerHTML = marked.parse(markdown);
+                container.style.opacity = '1';
+                container.classList.add('animate-fade-in');
+                
+                // 滚动到顶部
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+
+        // 页面加载完成后默认渲染 Day 1
+        window.onload = () => {
+            switch_tab('day1');
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Ignore everything
+*
+# Unignore pages directory
+!pages/
+!pages/**
+# Unignore gitignore
+!.gitignore
