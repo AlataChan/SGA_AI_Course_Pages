@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,15 +8,18 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.2.0/github-markdown-light.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.2.0/github-markdown-light.min.css">
     <style>
         :root {
             --bg-color: #f8fafc;
             --card-bg-color: #ffffff;
             --text-color: #0f172a;
             --title-color: #0f172a;
-            --accent-color-1: #22c55e; /* Bright Green */
-            --accent-color-2: #3b82f6; /* Blue */
+            --accent-color-1: #22c55e;
+            /* Bright Green */
+            --accent-color-2: #3b82f6;
+            /* Blue */
             --border-color: #1e293b;
             --hover-bg: #f1f5f9;
         }
@@ -35,7 +39,7 @@
             background-color: #ffffff;
             border-right: 2px solid var(--border-color);
             width: 320px !important;
-            box-shadow: 4px 0 0 rgba(0,0,0,0.05);
+            box-shadow: 4px 0 0 rgba(0, 0, 0, 0.05);
         }
 
         .sidebar-title {
@@ -95,8 +99,15 @@
         }
 
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .markdown-body {
@@ -195,7 +206,8 @@
             font-size: 0.975rem !important;
             padding: 0.3rem 0.6rem !important;
             background-color: #f1f5f9 !important;
-            color: #d946ef !important; /* Pink/Purple for code */
+            color: #d946ef !important;
+            /* Pink/Purple for code */
             border-radius: 6px;
             border: 1px solid #cbd5e1;
             font-family: 'Menlo', 'Monaco', monospace;
@@ -228,12 +240,13 @@
             overflow: hidden;
         }
 
-        .markdown-body table th, .markdown-body table td {
+        .markdown-body table th,
+        .markdown-body table td {
             padding: 1.5rem !important;
             border-bottom: 1px solid #cbd5e1;
             border-right: 1px solid #cbd5e1;
         }
-        
+
         .animate-fade-in {
             animation: fadeInUp 0.6s ease-out forwards;
         }
@@ -242,13 +255,16 @@
         ::-webkit-scrollbar {
             width: 8px;
         }
+
         ::-webkit-scrollbar-track {
             background: var(--bg-color);
         }
+
         ::-webkit-scrollbar-thumb {
             background: var(--border-color);
             border-radius: 4px;
         }
+
         ::-webkit-scrollbar-thumb:hover {
             background: var(--accent-color-1);
         }
@@ -259,59 +275,49 @@
         <div class="sidebar w-full md:w-72 flex flex-col sticky top-0 h-screen z-50">
             <div class="p-8 border-b-2 border-slate-900">
                 <div class="flex items-center space-x-3 mb-3">
-                    <div class="w-10 h-10 bg-[#22c55e] border-2 border-slate-900 rounded-lg flex items-center justify-center shadow-[4px_4px_0_#0f172a]">
+                    <div
+                        class="w-10 h-10 bg-[#22c55e] border-2 border-slate-900 rounded-lg flex items-center justify-center shadow-[4px_4px_0_#0f172a]">
                         <span class="text-2xl font-bold text-slate-900">S</span>
                     </div>
                     <h1 class="text-2xl font-black tracking-tight text-slate-900">
                         SGA AI
                     </h1>
                 </div>
-                <p class="text-xs text-slate-500 font-bold uppercase tracking-widest bg-slate-100 inline-block px-2 py-1 rounded border border-slate-300">Week 1: AI 觉醒</p>
+                <p
+                    class="text-xs text-slate-500 font-bold uppercase tracking-widest bg-slate-100 inline-block px-2 py-1 rounded border border-slate-300">
+                    Week 1: AI 觉醒</p>
             </div>
-            
+
             <nav class="flex-1 px-4 space-y-2 overflow-y-auto py-6">
-                <a href="index.html" class="block w-full text-left rounded-xl p-4 mb-6 border-2 border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-900 hover:shadow-[4px_4px_0_#0f172a] hover:-translate-y-1 transition-all duration-200 flex items-center group">
+                <a href="index.html"
+                    class="block w-full text-left rounded-xl p-4 mb-6 border-2 border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-900 hover:shadow-[4px_4px_0_#0f172a] hover:-translate-y-1 transition-all duration-200 flex items-center group">
                     <span class="text-xl mr-3 group-hover:-translate-x-1 transition-transform">🔙</span>
                     <span class="font-bold text-slate-700">返回课程主页</span>
                 </a>
 
                 <div class="nav-group-title px-4">前半周：AI 觉醒</div>
-                <button onclick="switch_tab('day1')" id="btn-day1" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group active-tab mb-2">
+                <button onclick="switch_tab('day1')" id="btn-day1"
+                    class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group active-tab mb-2">
                     <span class="nav-button-icon group-hover:scale-110 transition-transform">📅</span>
-                    <span class="font-bold">Day 1 最终方案</span>
+                    <span class="font-bold">1 最终方案</span>
                 </button>
-                <button onclick="switch_tab('day2')" id="btn-day2" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
+                <button onclick="switch_tab('day2')" id="btn-day2"
+                    class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
                     <span class="nav-button-icon group-hover:scale-110 transition-transform">📝</span>
-                    <span class="font-bold">Day 2 课程作业</span>
+                    <span class="font-bold">2 课程作业</span>
                 </button>
-                <button onclick="switch_tab('day3')" id="btn-day3" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
+                <button onclick="switch_tab('day3')" id="btn-day3"
+                    class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
                     <span class="nav-button-icon group-hover:scale-110 transition-transform">🚀</span>
-                    <span class="font-bold">Day 3 最终方案</span>
+                    <span class="font-bold">3 最终方案</span>
                 </button>
-                <button onclick="switch_tab('ppt1')" id="btn-ppt1" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
+                <button onclick="switch_tab('ppt1')" id="btn-ppt1"
+                    class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
                     <span class="nav-button-icon group-hover:scale-110 transition-transform">📊</span>
                     <span class="font-bold">PPT 前半周规划</span>
                 </button>
-
-                <div class="nav-group-title px-4 mt-8">后半周：对话魔法</div>
-                <button onclick="switch_tab('day4')" id="btn-day4" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
-                    <span class="nav-button-icon group-hover:scale-110 transition-transform">🧠</span>
-                    <span class="font-bold">Day 4 智能体入门</span>
-                </button>
-                <button onclick="switch_tab('day5')" id="btn-day5" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
-                    <span class="nav-button-icon group-hover:scale-110 transition-transform">👁️</span>
-                    <span class="font-bold">Day 5 自主学习</span>
-                </button>
-                <button onclick="switch_tab('day6')" id="btn-day6" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
-                    <span class="nav-button-icon group-hover:scale-110 transition-transform">🛠️</span>
-                    <span class="font-bold">Day 6 Coze 实战</span>
-                </button>
-                <button onclick="switch_tab('ppt2')" id="btn-ppt2" class="nav-button w-full text-left rounded-xl transition-all duration-200 flex items-center group mb-2">
-                    <span class="nav-button-icon group-hover:scale-110 transition-transform">📊</span>
-                    <span class="font-bold">PPT 后半周规划</span>
-                </button>
             </nav>
-            
+
             <div class="p-6 mt-auto border-t-2 border-slate-900 bg-slate-50">
                 <div class="flex items-center space-x-2 text-xs text-slate-600">
                     <span class="w-3 h-3 bg-green-500 rounded-full border border-slate-900 animate-pulse"></span>
@@ -323,10 +329,12 @@
         <!-- Main Content -->
         <div class="flex-1 p-6 md:p-12 overflow-y-auto relative bg-[#f8fafc]">
             <!-- Decorative Floating Elements -->
-            <div class="absolute top-8 right-12 w-16 h-16 bg-[#fed7aa] rounded-full border-2 border-slate-900 flex items-center justify-center shadow-[4px_4px_0_#0f172a] animate-bounce delay-700 z-0 opacity-50 md:opacity-100">
+            <div
+                class="absolute top-8 right-12 w-16 h-16 bg-[#fed7aa] rounded-full border-2 border-slate-900 flex items-center justify-center shadow-[4px_4px_0_#0f172a] animate-bounce delay-700 z-0 opacity-50 md:opacity-100">
                 <span class="text-2xl">🎯</span>
             </div>
-            <div class="absolute bottom-12 left-12 w-12 h-12 bg-[#dbeafe] rounded-full border-2 border-slate-900 flex items-center justify-center shadow-[4px_4px_0_#0f172a] animate-bounce delay-1000 z-0 opacity-50 md:opacity-100">
+            <div
+                class="absolute bottom-12 left-12 w-12 h-12 bg-[#dbeafe] rounded-full border-2 border-slate-900 flex items-center justify-center shadow-[4px_4px_0_#0f172a] animate-bounce delay-1000 z-0 opacity-50 md:opacity-100">
                 <span class="text-xl">📚</span>
             </div>
 
@@ -343,7 +351,7 @@
 # Week 1 前半周：AI觉醒周 - Prompt工程基础
 ## "学会和AI对话,掌握AI时代核心技能"
 
-**时间:** Day 1-3（3天）  
+**时间:** 1-3（3天）  
 **学习模式:** 直播课 + 个人作业 + 线上答疑群  
 **核心目标:** 掌握Prompt工程,理解AI多模态能力,设定AI愿望
 
@@ -367,9 +375,26 @@
 
 ---
 
+## 提示词的重要性
+
+在LLM中，无论是mcp，skill，workflow，agent，还是multi-agent和上下文工程，本质上，都是prompt工程。
+
+这些概念都依赖prompt工程作为核心交互方式，但每个概念还有其独特的技术维度：
+
+- **MCP**：协议层 + API规范 + prompt
+- **Skill**：封装的prompt模板，还包括参数化、复用机制
+- **Workflow**：prompt + 流程控制 + 状态管理
+- **Agent**：prompt + 目标/规划能力 + 工具调用
+- **Multi-agent**：多个agent的prompt + 通信/协调机制
+- **上下文工程**：如何组织和选择上下文，这是prompt工程的一部分
+
+所以说：prompt工程是所有这些技术的共同基础和核心，只是每个概念还包含了额外的架构、协议或逻辑层。
+
+---
+
 ## 📅 3天学习节奏
 
-### Day 1（周一）: 直播课 - Prompt工程入门（90分钟）
+### 1: 直播课 - Prompt工程入门（90分钟）
 
 **时间:** 晚上20:00-21:30
 
@@ -390,50 +415,21 @@ Week 3: 准备线下营（商业思维 + 技能强化）
 ✅ 学会写第一个Prompt
 ```
 
-**以AI为师，来自超级智能的灵魂拷问*
-
-**1. 深度自我梳理提示词**
-> **适用场景：** 当你感到迷茫、焦虑，或者面对一个无法决策的个人问题时。
+**以AI为师，来自超级智能的灵魂拷问**
+> **适用场景：** 对某个具体观点进行快速"体检"。
 
 ```markdown
-请担任我的‘苏格拉底式引导者’。我不寻求建议，而是寻求对自己思维的彻底剖析。
-我目前正在思考：[输入你的困惑，例如：我是否应该离开现在的舒适区去创业]。
+我有一个观点：[输入你的观点]。
 
-请遵循以下原则进行提问：
-澄清概念： 当我使用模糊的词语（如‘成功’、‘舒适’、‘意义’）时，请追问我这些词对我的具体定义。
-挑战假设： 挖掘我言语背后未经证实的假设，并问我这些假设是否真的成立。
-探索后果： 引导我思考如果我的某个想法是正确的，其逻辑推演到最后会发生什么。
-寻找证据： 问我支撑目前看法的具体事实依据是什么。
-
-规则： 每次只提 1-2个问题，等我回答后再继续，保持对话的节奏，直到我们触及问题的本质。
-```
-
-**2. 能力提升与学习提示词**
-> **适用场景：** 当你觉得自己已经掌握了某项技能，但想要更上一层楼，或者需要检验自己的理解深度时。
-
-```markdown
-我希望通过苏格拉底式对话来提升我在 [输入能力/领域，例如：ESG 战略咨询/产品设计] 方面的深度。
-我目前对这个领域的认知是：[简述你对该能力的理解或目前的瓶颈]。
-
-请通过以下方式挑战我：
-挖掘底层逻辑： 询问我为什么要使用某种方法，而不是其他替代方案。
-反向论证： 站在我的对立面，用反例或极端情况来挑战我的观点。
-跨领域联系： 提问引导我思考这项能力与其他领域的关联。
-
-请像一个严厉但睿智的导师一样，通过提问让我自己意识到知识体系中的‘漏洞’。
-```
-
-**3. 极简版（快速思维热身）**
-> **适用场景：** 对某个具体观点进行快速“体检”。
-
-```markdown
-我有一个观点：[输入你的观点]。请对我进行 3 轮苏格拉底式提问。每轮提问要旨在揭示我的认知偏差，或者强迫我从完全不同的角度审视这个观点。请开始第一轮提问。
+请对我进行 3 轮苏格拉底式提问。
+每轮提问要旨在揭示我的认知偏差，或者强迫我从完全不同的角度审视这个观点。
+请开始第一轮提问。
 ```
 
 **使用建议**
 *   **诚实回答：** 苏格拉底式提问的效果取决于你的坦诚。如果你在回答中继续堆砌术语，AI 也会随之绕圈子。
-*   **允许“我不知道”：** 在这种对话中，“我不知道”是一个非常有价值的进展，它代表你触碰到了认知的边界。
-*   **记录洞察：** 对话结束后，建议花 5 分钟总结一下你在回答过程中新发现的“自我真相”。
+*   **允许"我不知道"：** 在这种对话中，"我不知道"是一个非常有价值的进展，它代表你触碰到了认知的边界。
+*   **记录洞察：** 对话结束后，建议花 5 分钟总结一下你在回答过程中新发现的"自我真相"。
 
 
 **AI多模态能力展示（15分钟）:**
@@ -450,10 +446,45 @@ AI的"五感":
 🤔 推理：逻辑分析、数学计算
 🔧 行动：调用工具、执行任务
 
-现场演示：
-1. GPT-4o多模态对话（上传图片+提问）
-2. Gemini Vision图像分析（识别物体+提取文字）
-3. Nano Banana图像生成（文字→图片）
+演示：
+
+1. GPT-4o 多模态对话（图生文/对话）
+场景：你打开冰箱，不知道今晚吃什么。
+操作：
+- 📷 拍照：上传一张食材的照片。
+- 🗣️ 提问："这些食材能用做一道低卡路里的晚餐吗？"
+AI反馈：
+- 识别出：三文鱼、鸡胸肉、彩椒、圣女果、柠檬、生菜。
+- 建议菜谱："建议做一份柠檬烤三文鱼配彩椒圣女果。做法是..."
+
+2. Gemini Vision 图像分析（视觉理解+信息提取）
+场景：你在国外旅游，看到看不懂的路牌或菜单。
+操作：
+- 📷 拍照：上传一张全外文的菜单。
+- 🗣️ 提问："这张菜单里哪些是素食？把菜名翻译成中文，并标出价格。"
+AI反馈：
+- 提取文字：识别菜单上的所有文本。
+- 结构化输出：表格形式列出菜名、翻译、价格和素食标记。
+
+3. Nano Banana 图像生成（文生图）
+场景：你需要为社团海报找一张独特的配图。
+操作：
+- ⌨️ 输入Prompt：
+"提示词：
+一幅电影感、极具未来科技感的概念艺术：一群来自不同背景的青少年在一间未来感十足、玻璃墙的创新实验室里，协作操作一个全息 AI 界面。 
+
+视觉元素：
+- 前景：一位专注的亚洲少女穿着连帽衫，正在敲击一块悬浮的全息键盘，代码片段（Python/React）以霓虹蓝在空气中发光。她旁边，一个男孩用手势操控一个无人机或机器人的 3D 模型，在一块大型透明触控屏上进行操作。
+- 背景：落地窗外是暮色下的轻赛博朋克城市天际线，冷冽的冬季色调（冰蓝与紫色），也许窗外正飘着小雪，与室内温暖、高科技的光辉形成对比。室内其他学生正在用发光便签和未来感平板进行头脑风暴。
+- 光照：戏剧化光照，人物边缘有柔和的霓虹轮廓光，营造"英雄感"和"创造者/建造者能力"的氛围。
+- 风格：写实但风格化，类似 ArtStation 热门的数字艺术，色彩鲜艳（电蓝、洋红、赛博黄），高细节，8k 分辨率。
+- 氛围：充满活力、专注、创新、高端的教育环境。
+- 文字叠加（可选/隐含）：墙上投影着低调的"SGA 6.0"标志。
+
+反向提示词：
+低分辨率、模糊、面部扭曲、人体结构错误、文字、杂乱、昏暗、阴沉、传统教室、黑板、无聊、静态。"
+AI反馈：
+- 🎨 生成：直接生成 4 张符合描述的高清图片供你选择。
 ```
 
 **愿望工作坊（20分钟）:**
@@ -478,7 +509,7 @@ AI的"五感":
 
 现场互动：
 - 2-3位同学分享愿望
-- 教练点评：这个愿望Week 1-3能实现吗？
+
 ```
 
 ---
@@ -549,7 +580,7 @@ Prompt = 给AI的指令
 任务：优化这个Prompt
 "帮我做个学习计划"
 
-学生思考2分钟,教练抽2-3人回答
+学生思考2分钟,抽2-3人回答
 
 优化示例：
 "帮我制定一个月的英语学习计划,
@@ -610,8 +641,6 @@ P - Parameters (参数约束)
 T - Test (测试优化)
 验证结果,持续改进
 
-示例：
-"如果学生还不理解,请换一个例子再解释一次。"
 ```
 
 **完整示例演示（10分钟）:**
@@ -651,7 +680,208 @@ T - Test (测试优化)
 
 ---
 
-**Day 1课后作业（必做）:**
+## 🎨 文生图提示词
+
+**为什么需要学习绘图提示词？**
+
+我们会使用Nano Banana生成图片。好的绘图提示词能让AI生成更精准、更符合你想象的图像。就像给画家描述画面一样，描述越详细，结果越接近你的预期。
+
+### 提示词构建元素分类
+
+绘图提示词可以拆解为10个核心维度，通过组合这些元素，你可以创建出专业级的图像生成指令：
+
+| 分类 | 说明 | 元素选项 |
+|------|------|----------|
+| **1. 主题 (Theme)** | 主要对象或焦点 | 人 (Person)、动物 (Animal)、人物 (Character)、地点 (Location)、物体 (Object) |
+| **2. 环境 (Environment)** | 场景发生的空间 | 室内 (Indoor)、室外 (Outdoor)、月球 (Moon)、纳尼亚 (Narnia)、水下 (Underwater)、翡翠城 (Emerald City) |
+| **3. 媒介 (Medium)** | 艺术表现形式 | 照片 (Photo)、绘画 (Painting)、插图 (Illustration)、雕塑 (Sculpture)、涂鸦 (Graffiti)、挂毯 (Tapestry) |
+| **4. 照明 (Lighting)** | 光线效果和氛围 | 柔光 (Soft light)、环境光 (Ambient light)、阳光 (Sunlight)、霓虹灯 (Neon light)、摄影棚灯 (Studio light) |
+| **5. 色彩/风格 (Color/Style)** | 视觉色彩风格 | 鲜艳 (Vivid)、柔和 (Soft)、明亮 (Bright)、单色 (Monochrome)、彩色 (Colorful) |
+| **6. 心情 (Mood)** | 情感氛围 | 稳重的 (Steady)、平静的 (Calm)、开心的 (Happy)、喧闹的 (Noisy/Lively)、精力充沛的 (Energetic) |
+| **7. 构成 (Composition)** | 画面构图和视角 | 人像 (Portrait)、大头照 (Headshot)、特写 (Close-up)、鸟瞰图 (Bird's-eye view) |
+| **8. 画质 (Image Quality)** | 技术规格 | 4K、8K、高清HD (High Definition HD) |
+| **9. 纹理 (Texture)** | 表面质感 | 豹纹 (Leopard print)、渐变 (Gradient)、线状 (Linear) |
+| **10. 时间 (Time)** | 时代背景 | 70年代 (1970s)、80年代 (1980s)、90年代 (1990s)、21世纪 (21st Century)、早上 (Morning)、晚上 (Evening) |
+
+### 💡 组合策略
+
+**五步构建法：**
+
+1. **基础组合**：从"主题"和"环境"开始，建立核心场景
+2. **风格强化**：添加"媒介"和"色彩/色调"来定义视觉风格
+3. **氛围营造**：使用"照明"和"心情"来增强情感表达
+4. **技术优化**：通过"画质"和"构成"来提升专业度
+5. **细节完善**：用"纹理"和"时间"来增加真实感和时代感
+
+### 📝 实战示例
+
+**示例1：未来科技教室场景图**
+
+```
+主题：一群青少年学生 + 环境：未来感创新实验室（玻璃墙） + 
+媒介：数字艺术/概念艺术 + 照明：霓虹灯轮廓光 + 
+色彩：电蓝色、洋红色、赛博黄色（鲜艳） + 心情：精力充沛、专注、创新 + 
+构成：全景视角 + 画质：8K + 纹理：发光效果 + 时间：21世纪未来
+```
+
+**完整提示词：**
+```
+一幅电影感、极具未来科技感的概念艺术：一群来自不同背景的青少年在一间未来感十足、玻璃墙的创新实验室里，协作操作一个全息 AI 界面。
+
+视觉元素：
+- 前景：一位专注的亚洲少女穿着连帽衫，正在敲击一块悬浮的全息键盘，代码片段（Python/React）以霓虹蓝在空气中发光。她旁边，一个男孩用手势操控一个无人机或机器人的 3D 模型，在一块大型透明触控屏上进行操作。
+- 背景：落地窗外是暮色下的轻赛博朋克城市天际线，冷冽的冬季色调（冰蓝与紫色），也许窗外正飘着小雪，与室内温暖、高科技的光辉形成对比。室内其他学生正在用发光便签和未来感平板进行头脑风暴。
+- 光照：戏剧化光照，人物边缘有柔和的霓虹轮廓光，营造"英雄感"和"创造者/建造者能力"的氛围。
+- 风格：写实但风格化，类似 ArtStation 热门的数字艺术，色彩鲜艳（电蓝、洋红、赛博黄），高细节，8k 分辨率。
+- 氛围：充满活力、专注、创新、高端的教育环境。
+```
+
+**结果示例：**
+
+<div style="text-align: center; margin: 30px 0;">
+    <img src="../pics/1.png" alt="未来科技教室场景图生成结果" style="max-width: 100%; height: auto; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);" />
+    <p style="text-align: center; color: #64748b; font-size: 0.95rem; margin-top: 10px;">
+        <em>使用上述提示词生成的未来科技教室场景图</em>
+    </p>
+</div>
+
+**示例2：AI愿望Logo设计**
+
+假设你的AI愿望是"智能学习助手"，可以这样构建提示词：
+
+```
+主题：抽象的学习符号（书本+AI芯片） + 环境：简洁背景 + 
+媒介：现代扁平化设计 + 照明：柔和环境光 + 
+色彩：渐变（蓝色到紫色） + 心情：专业、友好 + 
+构成：中心构图 + 画质：4K + 纹理：光滑渐变 + 时间：现代
+```
+
+**完整提示词：**
+```
+设计一个现代风格的Logo，主题是"智能学习助手"：
+- 核心元素：一本打开的书本，书页中浮现出AI芯片的轮廓，象征知识与科技的融合
+- 风格：扁平化设计，简洁现代，适合数字平台使用
+- 色彩：从深蓝色到紫色的渐变，传达专业和创新的感觉
+- 构图：中心对称，适合圆形或方形应用场景
+- 质感：光滑的渐变效果，无阴影，高分辨率
+- 整体感觉：专业、友好、未来感
+```
+
+**结果示例：**
+
+<div style="text-align: center; margin: 30px 0;">
+    <img src="../pics/2.png" alt="智能学习助手Logo生成结果" style="max-width: 300px; height: auto; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);" />
+    <p style="text-align: center; color: #64748b; font-size: 0.95rem; margin-top: 10px;">
+        <em>使用上述提示词生成的"智能学习助手"Logo</em>
+    </p>
+</div>
+
+**示例3：图生图**
+
+参考图构成各式各样的不同场景，可以这样构建提示词：
+
+```
+风格：
+场景：
+氛围：    
+动作：
+细节：
+```
+
+**完整提示词：**
+```
+保持上传图像中人物的面部特征完全一致。
+风格：采用柯达Portra 400胶片拍摄的电影感情绪肖像。
+场景：金色时刻（日落时分）城市街角咖啡店的橱窗前。温暖怀旧的光线从侧面映照脸庞。
+氛围：添加轻微胶片颗粒与柔焦效果，营造梦幻叙事感。
+动作：人物视线微侧离镜头，手持咖啡杯，神情放松自然。
+细节：高品质画面，景深效果，背景为虚化的城市灯光光斑。
+```
+
+**练习建议：**
+- 尝试用这10个维度分析你喜欢的图片
+- 为你的AI愿望设计一个Logo提示词
+
+### 📸 图生图效果示例
+
+<div style="display: flex; gap: 20px; margin: 30px 0; align-items: center; justify-content: center; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 300px; text-align: center;">
+        <p style="font-weight: bold; margin-bottom: 10px; color: var(--accent-color-2);">原图（参考图）</p>
+        <img src="../pics/IMG_6205.jpg" alt="原图参考" style="max-width: 100%; height: auto; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);" />
+    </div>
+    <div style="flex: 1; min-width: 300px; text-align: center;">
+        <p style="font-weight: bold; margin-bottom: 10px; color: var(--accent-color-2);">生成效果（图生图）</p>
+        <img src="../pics/3.png" alt="图生图效果" style="max-width: 100%; height: auto; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);" />
+    </div>
+</div>
+
+<p style="text-align: center; color: #64748b; font-size: 0.95rem; margin-top: -10px; margin-bottom: 20px;">
+    <em>左侧为原始参考图，右侧为使用图生图提示词生成的效果图</em>
+</p>
+
+### 🎨 更多效果图展示
+
+<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 30px 0;">
+    <div style="text-align: center;">
+        <img src="../pics/3-1.png" alt="效果图1" style="max-width: 100%; height: auto; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);" />
+    </div>
+    <div style="text-align: center;">
+        <img src="../pics/3-2.png" alt="效果图2" style="max-width: 100%; height: auto; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);" />
+    </div>
+    <div style="text-align: center;">
+        <img src="../pics/3-3.png" alt="效果图3" style="max-width: 100%; height: auto; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);" />
+    </div>
+    <div style="text-align: center;">
+        <img src="../pics/3-4.png" alt="效果图4" style="max-width: 100%; height: auto; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);" />
+    </div>
+</div>
+
+<p style="text-align: center; color: #64748b; font-size: 0.95rem; margin-top: -10px; margin-bottom: 20px;">
+    <em>以上展示了AI生成的不同风格和场景的效果图</em>
+</p>
+
+---
+
+### 🎬 其他效果示例
+
+以下展示了更多文生图提示词的应用效果，涵盖不同风格和场景：
+
+<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 30px 0;">
+    <div style="text-align: center;">
+        <img src="../pics/4.png" alt="效果示例1" style="max-width: 100%; height: auto; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);" />
+    </div>
+    <div style="text-align: center;">
+        <img src="../pics/4.jpg" alt="效果示例2" style="max-width: 100%; height: auto; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);" />
+    </div>
+    <div style="text-align: center;">
+        <img src="../pics/6.png" alt="效果示例3" style="max-width: 100%; height: auto; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);" />
+    </div>
+    <div style="text-align: center;">
+        <img src="../pics/7.png" alt="效果示例4" style="max-width: 100%; height: auto; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);" />
+    </div>
+</div>
+
+<p style="text-align: center; color: #64748b; font-size: 0.95rem; margin-top: -10px; margin-bottom: 20px;">
+    <em>以上示例展示了技术图解、美食摄影、城市插画等多种风格的AI生成效果</em>
+</p>
+
+---
+
+### 🎬 视频示例
+
+<div style="text-align: center; margin: 30px 0;">
+    <video controls style="max-width: 100%; height: auto; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);">
+        <source src="../pics/中国传统水墨.mp4" type="video/mp4">
+        您的浏览器不支持视频播放。
+    </video>
+    <p style="text-align: center; color: #64748b; font-size: 0.95rem; margin-top: 10px;">
+        <em>中国传统水墨风格AI生成视频示例</em>
+    </p>
+</div>
+
+---
+
+**1课后作业（必做）:**
 ```
 作业1：填写愿望清单
 - 至少3个AI愿望
@@ -664,7 +894,82 @@ T - Test (测试优化)
 - 用ChatGPT/Claude/Gemini测试
 - 记录结果
 
-截止时间：Day 2晚上（明天会用到）
+```
+
+---
+
+## 📖 课后参考和练习
+
+以下是更深入的苏格拉底式提问模板，供课后练习使用：
+
+**1. 深度自我梳理提示词**
+> **适用场景：** 当你感到迷茫、焦虑，或者面对一个无法决策的个人问题时。
+
+```markdown
+请担任我的'苏格拉底式引导者'。我不寻求建议，而是寻求对自己思维的彻底剖析。
+我目前正在思考：[输入你的困惑，例如：我是否应该离开现在的舒适区去创业]。
+
+请遵循以下原则进行提问：
+澄清概念： 当我使用模糊的词语（如'成功'、'舒适'、'意义'）时，请追问我这些词对我的具体定义。
+挑战假设： 挖掘我言语背后未经证实的假设，并问我这些假设是否真的成立。
+探索后果： 引导我思考如果我的某个想法是正确的，其逻辑推演到最后会发生什么。
+寻找证据： 问我支撑目前看法的具体事实依据是什么。
+
+规则： 每次只提 1-2个问题，等我回答后再继续，保持对话的节奏，直到我们触及问题的本质。
+```
+
+**2. 能力提升与学习提示词**
+> **适用场景：** 当你觉得自己已经掌握了某项技能，但想要更上一层楼，或者需要检验自己的理解深度时。
+
+```markdown
+我希望通过苏格拉底式对话来提升我在 [输入能力/领域，例如：ESG 战略咨询/产品设计] 方面的深度。
+我目前对这个领域的认知是：[简述你对该能力的理解或目前的瓶颈]。
+
+请通过以下方式挑战我：
+挖掘底层逻辑： 询问我为什么要使用某种方法，而不是其他替代方案。
+反向论证： 站在我的对立面，用反例或极端情况来挑战我的观点。
+跨领域联系： 提问引导我思考这项能力与其他领域的关联。
+
+请像一个严厉但睿智的导师一样，通过提问让我自己意识到知识体系中的'漏洞'。
+```
+
+**3. AI愿望探索思维导引**
+> **适用场景：** 完成"愿望工作坊"的三个核心任务时，如果感到卡顿，可以直接复制以下提示词给AI，让AI引导你思考。
+
+**任务1：时间黑洞分析（时间日志 + 80/20法则 + 第一性原理）**
+```markdown
+请担任我的"时间管理咨询师"。我想找出生活中最耗时的环节。
+
+请按以下步骤引导我：
+1. **时间日志回顾**：首先，请让我列出昨天（或典型的一天）的主要活动清单。
+2. **80/20法则分析**：根据我列出的清单，引导我找出哪20%的活动消耗了80%的精力，或者哪20%的投入产出了80%的价值。
+3. **第一性原理拆解**：针对最耗时或低效的环节，用第一性原理追问我："这个环节最本质的目的是什么？有没有完全不同的方式达到这个目的？"
+
+请从第1步开始，向我提问。
+```
+
+**任务2：AI角色定位（场景模拟 + 类比思维 + 苏格拉底）**
+```markdown
+请担任我的"AI角色架构师"。我想明确我希望AI在我的生活中扮演什么角色。
+
+请按以下步骤引导我：
+1. **场景模拟**：让我描述一个具体的学习或生活痛点场景（例如考试前夕、孤独的周末），并询问在那个场景下，一个完美的助手会具体做什么。
+2. **类比思维**：引导我用"像......一样"的句式来描述这个AI（例如：像一个严厉的教练，还是像一个温柔的图书管理员），并解释为什么。
+3. **苏格拉底式深挖**：针对我选择的角色，追问我背后的深层需求（例如：为什么你需要的是监督而不是安慰？这反映了你当下的什么状态？）。
+
+请从第1步开始。
+```
+
+**任务3：终极愿望设计（类比思维 + 未来回溯 + 动机追问）**
+```markdown
+请担任我的"未来愿景设计师"。我想构想如果AI能做任何事，我最想要什么。
+
+请按以下步骤引导我：
+1. **魔法类比**：让我把AI想象成哆啦A梦的口袋，问我最想从里面拿出的道具是什么？
+2. **未来回溯**：引导我想象10年后，我已经过上了理想生活，问我那时候AI帮我解决了什么关键问题？
+3. **动机追问**：针对我的回答，温柔地追问我："为什么这件事对你这么重要？如果实现了，你真正获得的是什么（是时间、自由、成就感还是安全感）？"
+
+请从第1步开始。
 ```
     </script>
 
@@ -672,7 +977,6 @@ T - Test (测试优化)
 # Week 1 前半周：AI觉醒周 - Prompt工程基础
 ## "学会和AI对话,掌握AI时代核心技能"
 
-**时间:** Day 1-3（3天）  
 **学习模式:** 直播课 + 个人作业 + 线上答疑群  
 **核心目标:** 掌握Prompt工程,理解AI多模态能力,设定AI愿望
 
@@ -694,15 +998,12 @@ T - Test (测试优化)
 
 ## 📅 3天学习节奏
 
-### Day 2（周二）: 自主练习日（3小时）
+### 2: 自主练习日（3小时）
 
 **无直播课,学生自主完成作业**
 
 **线上答疑群支持:**
 ```
-教练+助教每天巡查2次：
-- 上午10:00
-- 下午16:00
 
 学生可以随时在群里提问
 教练看到后1小时内回复
@@ -717,7 +1018,7 @@ T - Test (测试优化)
 
 **必做任务1：完善愿望清单（30分钟）**
 ```
-回顾Day 1的愿望清单
+回顾1的愿望清单
 根据教练反馈优化
 确保每个愿望：
 - 描述清晰具体
@@ -832,13 +1133,12 @@ XX保温杯,温暖每一口。'
 # Week 1 前半周：AI觉醒周 - Prompt工程基础
 ## "学会和AI对话,掌握AI时代核心技能"
 
-**时间:** Day 1-3（3天）  
 **学习模式:** 直播课 + 个人作业 + 线上答疑群  
 **核心目标:** 掌握Prompt工程,理解AI多模态能力,设定AI愿望
 
 ---
 
-### Day 3（周三）: 直播课 - 多模态实战（75分钟）
+### 3: 直播课 - 多模态实战（75分钟）
 
 **时间:** 晚上20:00-21:15（60分钟讲课 + 15分钟Q&A）
 
@@ -910,7 +1210,7 @@ Gemini Vision能做什么？
 **技巧2: 风格关键词（4分钟）:**
 ```
 风格关键词库：
-写实类：photorealistic, detailed, 4K, 8K
+写实类：photorealistic, detailed, 4K
 动漫类：anime style, Studio Ghibli, cute, kawaii
 艺术类：oil painting, watercolor, impressionist
 科技类：cyberpunk, futuristic, neon lights
@@ -943,7 +1243,7 @@ A: 确保图片清晰, 提问更具体, 提供更多上下文
 
 ---
 
-**Day 3课后实战（60分钟）:**
+**3课后实战（60分钟）:**
 ```
 必做：Nano Banana图像生成练习
 任务：
@@ -958,7 +1258,7 @@ A: 确保图片清晰, 提问更具体, 提供更多上下文
 
 ## 1. 概略提纲 (PPT Structure)
 
-### Day 1: AI 觉醒与 Prompt 基础
+### 1: AI 觉醒与 Prompt 基础
 - **Slide 1: 封面**
   - 标题：Week 1 前半周：AI 觉醒周
   - 副标题："学会和 AI 对话，掌握 AI 时代核心技能"
@@ -982,13 +1282,13 @@ A: 确保图片清晰, 提问更具体, 提供更多上下文
   - Parameters (参数)
   - Test (测试)
 
-### Day 2: 自主练习 (此部分为作业指引)
+### 2: 自主练习 (此部分为作业指引)
 - **Slide 6: 作业任务单**
   - 完善愿望清单 (3 个)
   - 10 个场景 Prompt 练习 (选 3 个)
   - Gemini Vision 识图体验
 
-### Day 3: 多模态实战
+### 3: 多模态实战
 - **Slide 7: Gemini Vision 深度应用**
   - 场景 1: 拍题讲解
   - 场景 2: 草图变设计
@@ -1009,137 +1309,6 @@ A: 确保图片清晰, 提问更具体, 提供更多上下文
 - **内容重点**: S.C.R.I.P.T. 框架是重中之重，反复使用 Bad vs Good Prompt 对比。
     </script>
 
-    <script id="md-day4" type="text/markdown">
-# Week 1 后半周：对话魔法周 - AI智能体认知
-## "从对话到智能体 (Agent)"
-
-**时间:** Day 4-7（4天）  
-**学习模式:** 直播答疑 + 自主体验 + 直播课 + 总结答疑  
-**核心目标:** 理解智能体原理,体验强模型,学会搭建方法
-
----
-
-## 🎯 学习目标
-
-### 知识目标
-- 理解智能体三要素：记忆、工具、人格
-- 理解RAG（知识库）工作原理
-- 对比不同AI工具的优劣势
-
-### 技能目标
-- 能用GPTs/Claude Projects体验强模型
-- 能用Coze搭建基础智能体
-- 能上传知识库并调试效果
-
----
-
-## 📅 4天学习节奏
-
-### Day 4: 直播答疑 + 智能体入门 (60分钟)
-
-#### Part 1: 前半周收尾 (30分钟)
-- **优秀作业展示**: 最佳Prompt案例、最佳AI生成图片
-- **集体答疑**: 针对前半周常见问题的深度解析
-
-#### Part 2: 智能体世界观 (30分钟)
-- **痛点引入**: ChatGPT的"健忘症"
-- **智能体三要素**: 
-  - 🧠 **记忆 (RAG知识库)**: 让AI能查资料后再回答
-  - 🛠️ **工具 (Function Calling)**: 让AI能执行任务（联网、计算等）
-  - 🎭 **人格 (System Prompt)**: 给AI设定角色和风格
-- **Demo对比**: 普通ChatGPT vs 已上传报告的GPTs
-
----
-
-**Day 4课后任务**:
-- 复习智能体三要素概念
-- 准备好明天要上传给AI的知识库文件（笔记、资料等）
-    </script>
-
-    <script id="md-day5" type="text/markdown">
-# Week 1 后半周：对话魔法周 - AI智能体认知
-## "体验强模型的能力"
-
-### Day 5: 自主学习日 - 体验"真正的AI"
-
-#### 必做任务1：体验GPTs (60分钟)
-- **探索市场**: 浏览不同类别的GPTs（学术、创意、工具）
-- **对比测试**: 同一个问题，分别问普通ChatGPT和专用GPTs，感受专业度的差异
-
-#### 必做任务2：体验Claude Projects (90分钟)
-- **创建项目**: 上传个人笔记、课本PDF、错题本等
-- **实战测试**: 
-  - 基础检索：基于上传文档回答具体问题
-  - 知识整理：基于笔记生成结构化时间线或思维导图
-  - 深度分析：分析笔记中的易混淆点
-
----
-
-**Day 5提交要求**:
-- 截图展示你使用的GPTs和Claude Project
-- 简短描述"有知识库"和"没知识库"AI的最大区别
-    </script>
-
-    <script id="md-day6" type="text/markdown">
-# Week 1 后半周：对话魔法周 - AI智能体认知
-## "Coze 搭建实战"
-
-### Day 6: 直播课 - Coze搭建实战 (90分钟)
-
-#### Part 1: Coze平台快速导览 (15分钟)
-- **三大模块**: 对话 (Conversation)、知识库 (Knowledge)、工作流 (Workflow)
-- **优势**: 免费、中文友好、能发布到豆包
-
-#### Part 2: RAG知识库原理 (15分钟)
-- **类比理解**: 翻书考试 vs 凭记忆考试
-- **工作流程**: 用户提问 -> 检索内容 -> AI整合 -> 回复
-- **向量数据库**: 文字的"指纹"匹配
-
-#### Part 3: 手把手搭建 (45分钟)
-- **Step 1**: 创建Bot，设定人设 (Persona)
-- **Step 2**: 上传知识库 (Knowledge)
-- **Step 3**: 设置开场白 (Opening)
-- **Step 4**: 调试优化 (Test)
-
----
-
-**Day 6课后作业**:
-- 在Coze上完成并发布你的第一个智能体
-- 分享Bot链接到学习群
-    </script>
-
-    <script id="md-ppt2" type="text/markdown">
-# 演示文稿 (PPT) 生成规划：线上预科营 Week 1 后半周 (对话魔法周)
-
-## 1. 概略提纲 (PPT Structure)
-
-### Day 4: 智能体世界观
-- **Slide 1: 封面**
-  - 标题：Week 1 后半周：对话魔法周
-  - 副标题："从对话到智能体 (Agent)"
-- **Slide 2: 痛点引入**
-  - 标题：ChatGPT 的"健忘症"
-  - 内容：为什么它记不住我是谁？为什么它不知道我的数据？
-- **Slide 3: 智能体三要素**
-  - 🧠 记忆 (Memory/RAG)：外挂知识库
-  - 🛠️ 工具 (Tools)：联网、计算、绘图
-  - 🎭 人格 (Persona)：角色设定
-- **Slide 4: RAG 原理 (简化版)**
-  - 标题：给 AI 考试，允许它翻书
-
-### Day 6: Coze 搭建实战
-- **Slide 5: 为什么学 Coze?**
-  - 免费、中文友好、积木式搭建
-- **Slide 6: 搭建四步走**
-  - Persona (设定人设) -> Knowledge (上传知识) -> Opening (开场白) -> Test (调试)
-- **Slide 7: 避坑指南**
-  - 文档太乱 -> AI 读不懂；人设冲突 -> AI 会精分
-
-## 2. 风格和重点 (Style & Focus)
-- **视觉风格**: Structured (结构化)，Clean Interface (界面清晰)。
-- **内容重点**: 强调 Coze 是学习工具，能力不如 GPT-4o，但能让你学会原理。
-    </script>
-
     <script>
         /**
          * 切换选项卡并渲染内容
@@ -1147,7 +1316,7 @@ A: 确保图片清晰, 提问更具体, 提供更多上下文
          */
         function switch_tab(tabId) {
             // 更新按钮状态
-            const buttons = ['day1', 'day2', 'day3', 'ppt1', 'day4', 'day5', 'day6', 'ppt2'];
+            const buttons = ['day1', 'day2', 'day3', 'ppt1'];
             buttons.forEach(id => {
                 const btn = document.getElementById('btn-' + id);
                 if (btn) {
@@ -1163,25 +1332,26 @@ A: 确保图片清晰, 提问更具体, 提供更多上下文
             const markdown = document.getElementById('md-' + tabId).textContent;
             const contentDiv = document.getElementById('content');
             const container = document.getElementById('content-container');
-            
+
             // 添加淡出效果
             container.style.opacity = '0';
             container.classList.remove('animate-fade-in');
-            
+
             setTimeout(() => {
                 contentDiv.innerHTML = marked.parse(markdown);
                 container.style.opacity = '1';
                 container.classList.add('animate-fade-in');
-                
+
                 // 滚动到顶部
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }, 300);
         }
 
-        // 页面加载完成后默认渲染 Day 1
+        // 页面加载完成后默认渲染 1
         window.onload = () => {
             switch_tab('day1');
         };
     </script>
-</body>
+    </body>
+
 </html>
