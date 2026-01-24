@@ -3,8 +3,5 @@
 # Unignore pages directory
 !pages/
 !pages/**
-# Unignore pics directory (assets)
-!pics/
-!pics/**
 # Unignore gitignore
 !.gitignore
